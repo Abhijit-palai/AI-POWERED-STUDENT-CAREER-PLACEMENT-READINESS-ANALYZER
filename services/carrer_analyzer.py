@@ -1,3 +1,36 @@
+"""
+raw form data
+      |
+      v
+prepare_profile()  -> 12 clean variables
+      |
+      +--------------------------------+
+      |                                |
+      v                                v
+CHAIN 1: recommend_careers      CHAIN 2: assess_readiness
+CAREER_RECOMMENDATION_PROMPT    READINESS_SCORE_PROMPT
+  + format_instructions           + format_instructions
+      |                                |
+      v                                v
+Gemini model                    Gemini model
+      |                                |
+      v                                v
+JSON text (a string)            JSON text (a string)
+      |                                |
+      v                                v
+career_parser                   readiness_parser
+(checks the rules)              (checks the rules)
+      |                                |
+      v                                v
+CareerRecommendation object     ReadinessAssessment object
+                                       |
+                                       v
+                                compute_score(weights)   <- Python maths
+                                       |
+                                       v
+                                (56, "The score is based on 85%...")
+"""
+
 from models.model_settings import model
 from parsers.parsers import career_parser , readiness_parser , CareerRecommendation , ReadinessAssessment , build_structured_chain , invoke_with_retry 
 from prompts.career_prompt import CAREER_RECOMMENDATION_PROMPT , READINESS_SCORE_PROMPT , READINESS_WEIGHTS

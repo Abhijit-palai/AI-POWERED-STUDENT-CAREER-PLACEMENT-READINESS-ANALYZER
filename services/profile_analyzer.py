@@ -1,3 +1,25 @@
+"""
+raw form data (Python dict)
+        |
+        v
+prepare_profile()          cleans text, fills empty fields with "Not provided"
+        |
+        v
+12 clean variables
+        |
+        v
+PROFILE_SUMMARY_PROMPT     guardrail rules + task + student data
+        |
+        v
+Gemini model               writes the summary
+        |
+        v
+StrOutputParser            takes the text out of the model's message
+        |
+        v
+one plain string           "Rahul is a B.Tech ..."
+"""
+
 from models.model_settings import model
 from prompts.profile_prompt import PROFILE_SUMMARY_PROMPT
 from parsers.parsers import profile_summary_parser
