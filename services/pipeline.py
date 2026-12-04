@@ -5,7 +5,7 @@ Runs all 7 steps in order and builds the final report.
 
 from typing import Callable, Optional
 
-from parsers.output_schemas import CareerAnalysisReport
+from parsers.parsers import CareerAnalysisReport
 from prompts.career_prompt import READINESS_WEIGHTS
 from prompts.common import clean_text
 from services.career_analyzer import assess_readiness, recommend_careers
